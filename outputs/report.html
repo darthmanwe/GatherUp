@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review Integrity Mini-Transparency Report</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 2rem auto; max-width: 1100px; color: #222; line-height: 1.45; }
+  h1 { margin-bottom: 0.2rem; }
+  .subtitle { color: #666; margin-bottom: 1.5rem; }
+  .tier-summary { display: flex; gap: 1rem; margin: 1.5rem 0; }
+  .tier { padding: 0.8rem 1rem; border-radius: 6px; flex: 1; }
+  .tier-clear { background: #eef7ee; border-left: 4px solid #6ea36e; }
+  .tier-watch { background: #fff7e6; border-left: 4px solid #d29c2f; }
+  .tier-suppress_pending_review { background: #fde8d8; border-left: 4px solid #c5680b; }
+  .tier-escalate { background: #fbe1e1; border-left: 4px solid #b03030; }
+  .tier h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+  .tier .n { font-size: 1.7rem; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.92rem; }
+  th, td { border-bottom: 1px solid #e5e5e5; padding: 0.45rem 0.6rem; text-align: left; }
+  th { background: #f7f7f7; font-weight: 600; }
+  tr.escalate { background: #fdf3f3; }
+  tr.suppress_pending_review { background: #fdf6ee; }
+  tr.watch { background: #fefcf2; }
+  .small { font-size: 0.8rem; color: #777; margin-top: 2rem; }
+  code { background: #f3f3f3; padding: 0 0.3rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Review Integrity - Mini Transparency Report</h1>
+<div class="subtitle">
+  Per-contributor suspicion scores from the GatherUp screener exercise.
+  Generated from <code>outputs/suspicion_scores.csv</code> on 2026-05-22 14:18 UTC.
+</div>
+
+<div class="tier-summary">
+
+  <div class="tier tier-clear">
+    <h3>Clear</h3>
+    <div class="n">95</div>
+    <div class="small">Below the 80th percentile; no automatic action.</div>
+  </div>
+
+  <div class="tier tier-watch">
+    <h3>Watch</h3>
+    <div class="n">18</div>
+    <div class="small">Between the 80th and 95th percentile; passive monitoring only.</div>
+  </div>
+
+  <div class="tier tier-suppress_pending_review">
+    <h3>Suppress pending review</h3>
+    <div class="n">5</div>
+    <div class="small">Between the 95th and 99th percentile; recent reviews hidden until investigated.</div>
+  </div>
+
+  <div class="tier tier-escalate">
+    <h3>Escalate to human review</h3>
+    <div class="n">2</div>
+    <div class="small">Top 1% of the population; manual analyst review required.</div>
+  </div>
+
+</div>
+
+<h2>Top 15 contributors by suspicion percentile</h2>
+<table>
+  <tr>
+    <th>#</th>
+    <th>contributorName</th>
+    <th>contributorId</th>
+    <th>percentile</th>
+    <th>tier</th>
+    <th>rating removal</th>
+    <th>review removal</th>
+    <th>extreme rating share</th>
+    <th>edit-after-reply</th>
+    <th>activity</th>
+  </tr>
+
+  <tr class="escalate">
+    <td>1</td>
+    <td>Sawyer Thomas</td>
+    <td><code>127468134154255093218</code></td>
+    <td>1.000</td>
+    <td>escalate</td>
+    <td>1.00</td>
+    <td>1.00</td>
+    <td>0.75</td>
+    <td>0</td>
+    <td>2</td>
+  </tr>
+
+  <tr class="escalate">
+    <td>2</td>
+    <td>Hayden Garcia</td>
+    <td><code>153905579397435570896</code></td>
+    <td>0.992</td>
+    <td>escalate</td>
+    <td>0.20</td>
+    <td>0.33</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>13</td>
+  </tr>
+
+  <tr class="suppress_pending_review">
+    <td>3</td>
+    <td>Harper Clark</td>
+    <td><code>125401388030276460013</code></td>
+    <td>0.983</td>
+    <td>suppress_pending_review</td>
+    <td>0.33</td>
+    <td>0.33</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>6</td>
+  </tr>
+
+  <tr class="suppress_pending_review">
+    <td>4</td>
+    <td>Lucia Davis</td>
+    <td><code>114144934326954802717</code></td>
+    <td>0.975</td>
+    <td>suppress_pending_review</td>
+    <td>0.50</td>
+    <td>0.50</td>
+    <td>0.67</td>
+    <td>0</td>
+    <td>4</td>
+  </tr>
+
+  <tr class="suppress_pending_review">
+    <td>5</td>
+    <td>Ming Davis</td>
+    <td><code>143191480001650688887</code></td>
+    <td>0.967</td>
+    <td>suppress_pending_review</td>
+    <td>1.00</td>
+    <td>0.20</td>
+    <td>0.75</td>
+    <td>0</td>
+    <td>6</td>
+  </tr>
+
+  <tr class="suppress_pending_review">
+    <td>6</td>
+    <td>Miguel Taylor</td>
+    <td><code>162486593391134716163</code></td>
+    <td>0.958</td>
+    <td>suppress_pending_review</td>
+    <td>1.00</td>
+    <td>0.00</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>2</td>
+  </tr>
+
+  <tr class="suppress_pending_review">
+    <td>7</td>
+    <td>Cameron Martin</td>
+    <td><code>171357244751880679445</code></td>
+    <td>0.950</td>
+    <td>suppress_pending_review</td>
+    <td>0.00</td>
+    <td>0.20</td>
+    <td>0.83</td>
+    <td>2</td>
+    <td>7</td>
+  </tr>
+
+  <tr class="watch">
+    <td>8</td>
+    <td>Carlos Clark</td>
+    <td><code>156033278435750877451</code></td>
+    <td>0.942</td>
+    <td>watch</td>
+    <td>1.00</td>
+    <td>0.00</td>
+    <td>0.75</td>
+    <td>0</td>
+    <td>5</td>
+  </tr>
+
+  <tr class="watch">
+    <td>9</td>
+    <td>Miguel Miller</td>
+    <td><code>167194263563817015900</code></td>
+    <td>0.933</td>
+    <td>watch</td>
+    <td>0.00</td>
+    <td>1.00</td>
+    <td>0.67</td>
+    <td>0</td>
+    <td>1</td>
+  </tr>
+
+  <tr class="watch">
+    <td>10</td>
+    <td>Luis Anderson</td>
+    <td><code>146848065058616425956</code></td>
+    <td>0.925</td>
+    <td>watch</td>
+    <td>0.00</td>
+    <td>0.33</td>
+    <td>0.60</td>
+    <td>1</td>
+    <td>3</td>
+  </tr>
+
+  <tr class="watch">
+    <td>11</td>
+    <td>Ingrid Nguyen</td>
+    <td><code>122830134590818557719</code></td>
+    <td>0.917</td>
+    <td>watch</td>
+    <td>0.20</td>
+    <td>0.00</td>
+    <td>0.40</td>
+    <td>2</td>
+    <td>17</td>
+  </tr>
+
+  <tr class="watch">
+    <td>12</td>
+    <td>Ingrid Williams</td>
+    <td><code>139908363949603528694</code></td>
+    <td>0.908</td>
+    <td>watch</td>
+    <td>0.00</td>
+    <td>1.00</td>
+    <td>0.80</td>
+    <td>0</td>
+    <td>2</td>
+  </tr>
+
+  <tr class="watch">
+    <td>13</td>
+    <td>Pablo Davis</td>
+    <td><code>143797076321903332691</code></td>
+    <td>0.896</td>
+    <td>watch</td>
+    <td>0.33</td>
+    <td>0.00</td>
+    <td>0.75</td>
+    <td>0</td>
+    <td>6</td>
+  </tr>
+
+  <tr class="watch">
+    <td>14</td>
+    <td>Casey Martinez</td>
+    <td><code>198749906562420690955</code></td>
+    <td>0.896</td>
+    <td>watch</td>
+    <td>0.00</td>
+    <td>0.26</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>35</td>
+  </tr>
+
+  <tr class="watch">
+    <td>15</td>
+    <td>Quinn Young</td>
+    <td><code>126098837679952834314</code></td>
+    <td>0.883</td>
+    <td>watch</td>
+    <td>1.00</td>
+    <td>0.00</td>
+    <td>0.75</td>
+    <td>0</td>
+    <td>4</td>
+  </tr>
+
+</table>
+
+<div class="small">
+  Tiers are defined by population percentile: clear (&le;80th), watch (80-95),
+  suppress_pending_review (95-99), escalate (&ge;99). See
+  <code>docs/methodology.md</code> for feature weights, limitations, and the
+  synthetic-data caveats that motivate the synthetic-aware spec.
+</div>
+
+</body>
+</html>

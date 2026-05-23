@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-integrity"
+version = "0.1.0"
+description = "Review integrity screener for the GatherUp Data Scientist take-home"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kutlu" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "jinja2>=3.1",
+    "click>=8.1",
+    "rich>=13.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jupyter>=1", "nbconvert>=7", "matplotlib>=3.9"]
+
+[project.scripts]
+review-integrity = "review_integrity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
